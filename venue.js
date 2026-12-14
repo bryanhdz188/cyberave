@@ -7,7 +7,7 @@
   const stages = [
     ['bi-cover','#fff824','En el corazón de la megaciudad, pantallas con interferencias y destellos amarillos rodean la pista. Los bajos metálicos y los sintetizadores distorsionados definen el sonido de Cyberave.'],
     ['seed','#99f6dc','Una semilla de la Tierra despierta en otro planeta. Al ritmo de los arpegios, animales robóticos recorren las proyecciones y el terreno se cubre de vegetación luminosa.'],
-    ['overdrive','#ff392a','La cabina es el puesto de mando de una máquina al límite. Turbinas rojas y secuencias de anime aceleran con el bombo hasta que el bajo rompe el ritmo.'],
+    ['overdrive','#ff392a','La cabina es el puesto de mando de una máquina al límite. Las turbinas se encienden en rojo al ritmo del schranz. Bombos distorsionados y chirridos metálicos acompañan las secuencias de anime.'],
     ['selecteur','#e6c3ff','El ascensor abre en el piso 99. Sobre las nubes, una bola de disco baña de violeta un speakeasy de la élite. El house melódico acompaña el amanecer artificial.'],
     ['lab','#ffad36','En la sala de máquinas, el público rodea una mesa de sintetizadores, secuenciadores y cajas de ritmos. Los artistas construyen cada patrón en vivo entre proyecciones de brazos robóticos.'],
     ['neo','#ffffff','Bajo la ciudad, un anillo de luz blanca flota sobre la cabina. El humo dibuja los haces de luz entre muros de concreto mientras el pulso del techno atraviesa la pista.']

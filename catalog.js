@@ -144,8 +144,10 @@ for (const release of releases) {
     next.textContent = isLab ? 'N.E.O →' : isNeo ? 'VOLVER A CYBERAVE →' : 'SÉLECTEUR →';
     if (isLab) copy.append(node('p','hardware','HARDWARE  //  LIVE SETS'));
     if (isNeo) next.onclick = () => showSlide(0);
+    const option = document.querySelector(`#destination option[value="${release.label}"]`);
+    const genres = option.text.split(' · ')[1].toUpperCase();
     copy.append(node('p','signature','SUBSELLO DE CYBERAVE'),title,
-      node('strong','',isNeo ? 'TECHNO' : isLab ? 'BREAKS / ELECTRÓNICA EXPERIMENTAL / CYBER' : 'HARD TECHNO / DUBSTEP'),submit,next);
+      node('strong','',genres),submit,next);
     card.append(stage,copy);
     list.append(card);
     continue;
