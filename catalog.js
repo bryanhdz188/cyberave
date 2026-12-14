@@ -34,7 +34,13 @@ const releases = [
     type: 'EP',
     cover: 'assets/bi-intruser-cover.png',
     platforms: {},
-    tracks: []
+    tracks: [
+      { title: 'Cyberave (Intro)', duration: '2:22' },
+      { title: 'Eliminate', duration: '4:58' },
+      { title: 'Intruser', duration: '3:50' },
+      { title: 'Human Transmission', duration: '5:39' },
+      { title: 'Speed Of Light', duration: '3:57' }
+    ]
   }
 ];
 
