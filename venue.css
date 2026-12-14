@@ -22,3 +22,14 @@ output:not(:empty){display:block;overflow-wrap:anywhere;margin-top:20px;line-hei
 #stages b{font:14px monospace}
 #stages p{font:16px/1.55 Arial;letter-spacing:0;color:#c9c9d0;margin-bottom:0}
 @media(max-width:730px){.pair,#stages{grid-template-columns:100%}.pair{gap:0}#stages article div{padding:18px}}
+#merch{display:flex;align-items:center;justify-content:center;gap:6vw;padding:56px 6%;background:radial-gradient(ellipse at 34% 50%,#37373c,transparent 55%),#101013;color:white;border-top:1px solid #39393d}
+#merch svg{width:min(40vw,390px);transform:rotate(-7deg);filter:drop-shadow(0 18px 18px #0008)}
+#merch div{max-width:370px}
+#merch h2{color:var(--y);font:clamp(62px,8vw,112px)/1 Anton,Impact,sans-serif;margin:16px 0}
+#merch strong{font:700 14px monospace;letter-spacing:.15em}
+#merch strong:before,#merch strong:after{display:none}
+#merch p:last-of-type{font:16px/1.5 Arial;letter-spacing:0;color:#ceced2}
+#merch a{display:inline-block;clip-path:var(--cut);background:var(--y);color:black;padding:16px 24px}
+#merch a:hover{background:white}
+@media(max-width:680px){#merch{flex-direction:column;text-align:center;padding:36px 6%}#merch svg{width:min(65vw,275px)}}
+@media(max-width:440px){header nav a{font-size:clamp(8px,2.45vw,10px);padding:16px 1.8vw}}
