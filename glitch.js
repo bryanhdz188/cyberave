@@ -11,6 +11,7 @@
   let raf = 0;
   let last = 0;
   let running = false;
+  let inView = true;
 
   const random = (min, max) => min + Math.random() * (max - min);
 
@@ -89,7 +90,7 @@
   }
 
   function syncMotion() {
-    running = !reduceMotion.matches && !document.hidden;
+    running = !reduceMotion.matches && !document.hidden && inView;
     cancelAnimationFrame(raf);
     if (running) raf = requestAnimationFrame(tick);
     else draw();
@@ -98,6 +99,13 @@
   window.addEventListener('resize', resize, { passive: true });
   document.addEventListener('visibilitychange', syncMotion);
   reduceMotion.addEventListener('change', syncMotion);
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting;
+      syncMotion();
+    });
+    observer.observe(canvas);
+  }
   resize();
   syncMotion();
 })();

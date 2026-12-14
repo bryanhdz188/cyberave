@@ -11,6 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Michroma&family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="catalog.css">
   <link rel="stylesheet" href="slides.css">
+  <link rel="stylesheet" href="centered.css">
 </head>
 <body>
   <div class="screen-grain" aria-hidden="true"></div>
@@ -36,10 +37,18 @@
       </nav>
       <span id="release-total">01 RELEASE</span>
     </div>
-    <div id="release-list" class="release-list" aria-live="polite"></div>
+    <div id="release-list" class="release-list" aria-live="polite">
+      <canvas class="glitch-screen" id="glitch-screen" aria-hidden="true"></canvas>
+    </div>
+    <section class="demo-section" id="demos" aria-labelledby="demo-title">
+      <div class="demo-top"><span>[ OPEN CALL ]</span><span>CYBERAVE LABEL</span></div>
+      <div class="demo-content"><div><p class="demo-kicker">TU SONIDO PUEDE SER EL SIGUIENTE</p><h2 id="demo-title">ENVÍA TU <em>DEMO.</em></h2><p>Buscamos sonidos que empujen la pista hacia adelante. Si tu música vive en el universo Cyberave, queremos escucharla.</p></div><a class="demo-cta" href="https://www.instagram.com/cyb_rv/" target="_blank" rel="noopener noreferrer">CONTÁCTANOS EN INSTAGRAM <span>↗</span></a></div>
+      <p class="demo-footnote">Próximamente habilitaremos el canal de envío directo.</p>
+    </section>
   </main>
 
   <footer><span>CYBERAVE ✳</span><span>EVENTO / DISQUERA / ARCHIVO</span><span>© <span id="year"></span></span></footer>
   <script src="catalog.js"></script>
+  <script src="glitch.js"></script>
 </body>
 </html>
