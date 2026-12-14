@@ -133,3 +133,57 @@ for (const [index, release] of releases.entries()) {
   card.append(visual, content);
   list.append(card);
 }
+
+const cards = [...list.querySelectorAll('.release')];
+const dots = document.querySelector('#slide-dots');
+const position = document.querySelector('#slide-position');
+let activeSlide = 0;
+
+function showSlide(next) {
+  activeSlide = (next + cards.length) % cards.length;
+  cards.forEach((card, index) => {
+    const selected = index === activeSlide;
+    card.classList.toggle('is-active', selected);
+    card.setAttribute('aria-hidden', String(!selected));
+  });
+  [...dots.children].forEach((dot, index) => {
+    const selected = index === activeSlide;
+    dot.classList.toggle('is-active', selected);
+    dot.setAttribute('aria-current', selected ? 'true' : 'false');
+  });
+  position.textContent = `${String(activeSlide + 1).padStart(2, '0')} / ${String(cards.length).padStart(2, '0')}`;
+}
+
+if (cards.length) {
+  cards.forEach((_, index) => {
+    const dot = node('button', '', '');
+    dot.type = 'button';
+    dot.setAttribute('aria-label', `Ver release ${index + 1}: ${releases[index].artist} - ${releases[index].title}`);
+    dot.addEventListener('click', () => showSlide(index));
+    dots.append(dot);
+  });
+  document.querySelector('#slide-prev').addEventListener('click', () => showSlide(activeSlide - 1));
+  document.querySelector('#slide-next').addEventListener('click', () => showSlide(activeSlide + 1));
+  document.querySelector('.catalog').classList.add('catalog--ready');
+  showSlide(0);
+
+  let startX = 0;
+  let startY = 0;
+  list.addEventListener('touchstart', (event) => {
+    startX = event.changedTouches[0].screenX;
+    startY = event.changedTouches[0].screenY;
+  }, { passive: true });
+  list.addEventListener('touchend', (event) => {
+    const deltaX = event.changedTouches[0].screenX - startX;
+    const deltaY = event.changedTouches[0].screenY - startY;
+    if (Math.abs(deltaX) > 55 && Math.abs(deltaX) > Math.abs(deltaY) * 1.5) {
+      showSlide(activeSlide + (deltaX < 0 ? 1 : -1));
+    }
+  }, { passive: true });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.altKey || event.ctrlKey || event.metaKey || event.target.closest('input, textarea, select')) return;
+    if (event.key === 'ArrowLeft') showSlide(activeSlide - 1);
+    if (event.key === 'ArrowRight') showSlide(activeSlide + 1);
+  });
+}

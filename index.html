@@ -10,6 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Michroma&family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="catalog.css">
+  <link rel="stylesheet" href="slides.css">
 </head>
 <body>
   <div class="screen-grain" aria-hidden="true"></div>
@@ -21,13 +22,21 @@
   <main id="releases" class="catalog">
     <div class="catalog-heading">
       <div class="heading-meta"><span>CYBERAVE / EVENTO + DISQUERA</span><span>ARCHIVO SONORO</span></div>
-      <h1>RELE<span>ASES</span><b>.</b></h1>
-      <div class="heading-bottom"><p>La música de Cyberave, en un solo lugar.</p><span>↓ EXPLORA EL CATÁLOGO</span></div>
+      <h1>CYBER<span>AVE</span><b>.</b></h1>
+      <div class="heading-bottom"><p>Un release a la vez. Todo nuestro sonido.</p><span>ARCHIVO / RELEASES</span></div>
     </div>
 
-    <div class="catalog-bar"><span><i class="live-dot"></i> CATÁLOGO ACTIVO</span><span id="release-total">01 RELEASE</span></div>
-    <div id="release-list" class="release-list"></div>
-    <p class="catalog-note">¿Buscas otro lanzamiento? <a href="https://www.instagram.com/cyb_rv/" target="_blank" rel="noopener noreferrer">Escríbenos en Instagram ↗</a></p>
+    <div class="catalog-bar">
+      <span><i class="live-dot"></i> RELEASES</span>
+      <nav class="slide-nav" aria-label="Navegar entre releases">
+        <button type="button" id="slide-prev" aria-label="Release anterior">←</button>
+        <div id="slide-dots" class="slide-dots" aria-label="Seleccionar release"></div>
+        <span id="slide-position" class="slide-position">01 / 04</span>
+        <button type="button" id="slide-next" aria-label="Release siguiente">→</button>
+      </nav>
+      <span id="release-total">01 RELEASE</span>
+    </div>
+    <div id="release-list" class="release-list" aria-live="polite"></div>
   </main>
 
   <footer><span>CYBERAVE ✳</span><span>EVENTO / DISQUERA / ARCHIVO</span><span>© <span id="year"></span></span></footer>
