@@ -77,6 +77,22 @@ function waveform(seed) {
   return wave;
 }
 
+function logos(label, names, urls = {}) {
+  const group = node('div','brands');
+  group.setAttribute('role','group');
+  group.setAttribute('aria-label',label);
+  for (const name of names) {
+    const brand = node(urls[name] ? 'a' : 'span','brand-mark',name);
+    if (urls[name]) brand.href = urls[name];
+    const icon = node('img');
+    icon.alt = '';
+    icon.src = 'assets/' + name.toLowerCase().replaceAll(' ','') + '.svg';
+    brand.prepend(icon);
+    group.append(brand);
+  }
+  return group;
+}
+
 for (const release of releases) {
   const card = node('article','release');
   const art = node('img');
@@ -91,7 +107,17 @@ for (const release of releases) {
   const stage = node('div','stage');
   stage.style.setProperty('--art', 'url("' + release.cover + '")');
   stage.append(art);
-  copy.append(node('strong','',release.artist),title,tracks,next);
+  const offer = node('div','offer');
+  const order = node('a','order','PEDIR POR INSTAGRAM ↗');
+  order.href = 'https://www.instagram.com/cyb_rv/';
+  order.target = '_blank';
+  order.rel = 'noopener noreferrer';
+  const price = node('div','price','EP COMPLETO · $108 MXN ');
+  price.append(node('span','','≈ US$5.44'));
+  offer.append(price, logos('Métodos de pago',['PayPal','Mercado Pago','Revolut']),order);
+  copy.append(node('strong','',release.artist),title,offer,
+    logos('Plataformas de música',['Spotify','Apple Music','Amazon Music','YouTube Music','SoundCloud','Bandcamp'],release.platforms),
+    tracks,next);
   card.append(stage,copy);
   list.append(card);
 }
@@ -106,12 +132,6 @@ function renderTracks(release) {
     row.append(node('small','',String(i+1).padStart(2,'0')),name,waveform(i+1+activeSlide*7),node('small','',track.duration));
     songs.append(row);
   });
-  for(const [name,url] of Object.entries(release.platforms)){
-    if(!url) continue;
-    const link = node('a','',name+' ↗');
-    link.href=url;
-    songs.append(link);
-  }
 }
 const cards = [...list.querySelectorAll('.release')];
 const dots = document.querySelector('#slide-dots');

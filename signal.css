@@ -52,3 +52,23 @@ small{display:block;color:#bcc0c9}
 
 
 
+#release-list{--size:min(72vw,clamp(245px,35svh,460px))}
+.copy h2{font-size:min(10vw,6svh,72px);margin-bottom:10px}
+.offer{width:min(94%,700px);margin:auto;display:grid;grid-template-columns:auto auto;align-items:center;justify-content:center;gap:8px 26px}
+.price{font: bold 17px monospace}
+.price span{font-size:14px;color:#434100}
+.offer .order{grid-column:2;grid-row:1/3;margin:0;padding:17px 22px}
+.brands{display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap}
+.copy>.brands{width:min(94%,850px);border-block:1px solid #0004;padding:14px 0;margin:17px auto;gap:14px 23px}
+.copy .brand-mark{display:inline-flex;align-items:center;gap:5px;font:bold 13px Arial;letter-spacing:-.035em;white-space:nowrap;background:none;color:black;clip-path:none;padding:0;margin:0}
+.brand-mark img{width:23px;height:23px}
+.offer img{width:19px;height:19px}
+@media(max-width:680px){
+.offer{display:flex;flex-direction:column;gap:12px}
+.offer .order{padding:13px 20px}
+.copy>.brands{display:grid;grid-template-columns:repeat(3,1fr);gap:13px 3px;justify-items:center}
+.copy .brand-mark{font-size:clamp(10px,2.8vw,13px);gap:3px}
+.brand-mark img{width:17px;height:17px}
+.price{font-size:15px}
+}
+@media(max-width:365px){.copy>.brands{grid-template-columns:repeat(2,1fr)}}
