@@ -120,7 +120,7 @@ for (const release of releases) {
   const tracks = node('a','','VER PISTAS ↓');
   tracks.href = '#tracks';
   const next = node('button','','SIGUIENTE EP →');
-  next.onclick = () => showSlide(activeSlide + 1);
+  next.onclick = () => step(1);
   const stage = node('div','stage');
   stage.style.setProperty('--art', 'url("' + release.cover + '")');
   stage.append(art);
@@ -140,6 +140,7 @@ for (const release of releases) {
     const submit = node('a','','ENVIAR DEMO ↓');
     submit.href = '#demos';
     next.textContent = bunker ? 'VOLVER A CYBERAVE →' : 'SÉLECTEUR →';
+    if (bunker) next.onclick = () => showSlide(0);
     copy.append(node('p','signature','SUBSELLO DE CYBERAVE'),title,
       node('strong','',bunker ? 'TECHNO / BREAKS' : 'HARD TECHNO / DUBSTEP'),submit,next);
     card.append(stage,copy);
@@ -170,7 +171,7 @@ function renderTracks(release) {
   document.querySelector('#tracks').hidden = !!release.showcase;
   document.querySelector('#demos p').textContent = release.showcase
     ? '¿Produces hard techno o dubstep? Mándanos un enlace privado por Instagram y escribe OVERDRIVE en tu mensaje.'
-    : 'Compártenos un enlace privado a tu música por mensaje directo.';
+    : release.label ? 'Compártenos un enlace privado a tu música por mensaje directo.' : 'Buscamos música con sonido cyber. Mándanos un enlace privado a tu demo por Instagram.';
   if (release.label === 'N.E.O') document.querySelector('#demos p').textContent = '¿Produces techno o breaks? Envía un enlace privado por Instagram con N.E.O en el mensaje.';
   if (release.showcase) return;
   if (release.concept) document.querySelector('#demos p').textContent = 'Para SÉLECTEUR buscamos melodic house y house futurista. Envíanos un enlace privado con el nombre del sello por Instagram.';
@@ -194,6 +195,15 @@ const cards = [...list.querySelectorAll('.release')];
 const dots = document.querySelector('#slide-dots');
 const position = document.querySelector('#slide-position');
 let activeSlide = 0;
+const homeSlides = releases.flatMap((item,i) => item.label ? [] : [i]);
+const labelSlides = releases.flatMap((item,i) => item.label ? [i] : []);
+function currentGroup() {
+  return releases[activeSlide].label ? labelSlides : homeSlides;
+}
+function step(direction) {
+  const group = currentGroup();
+  showSlide(group[(group.indexOf(activeSlide) + direction + group.length) % group.length]);
+}
 
 function showSlide(next) {
   activeSlide = (next + cards.length) % cards.length;
@@ -207,10 +217,10 @@ function showSlide(next) {
   const neo = releases[activeSlide].label === 'N.E.O';
   document.body.classList.toggle('neo',neo);
   document.querySelector('#neo-label').setAttribute('aria-pressed',String(neo));
-  const hash = neo ? '#neo' : club ? '#selecteur' : over ? '#overdrive' : eden ? '#eden' : '#releases';
+  const hash = neo ? '#neo' : club ? '#selecteur' : over ? '#overdrive' : eden ? '#eden' : '#inicio';
   if (neo || club || over || eden || ['#neo','#eden','#overdrive','#selecteur'].includes(location.hash)) history.replaceState(null,'',hash);
   document.querySelector('#overdrive-label').setAttribute('aria-pressed',String(over));
-  document.querySelector('#main-label').setAttribute('aria-pressed',String(!eden && !over && !club && !neo));
+  document.querySelector('nav [href="#inicio"]').setAttribute('aria-current',hash === '#inicio' ? 'page' : 'false');
   document.querySelector('#eden-label').setAttribute('aria-pressed',String(eden));
   document.querySelector('meta[name="theme-color"]').content = neo ? '#000000' : club ? '#180e25' : over ? '#ff392a' : eden ? '#99f6dc' : '#fff824';
   cards.forEach((card, index) => {
@@ -218,13 +228,15 @@ function showSlide(next) {
     card.classList.toggle('is-active', selected);
     card.setAttribute('aria-hidden', String(!selected));
   });
+  const group = currentGroup();
   [...dots.children].forEach((dot, index) => {
+    dot.hidden = !group.includes(index);
     const selected = index === activeSlide;
     dot.classList.toggle('is-active', selected);
     dot.setAttribute('aria-current', selected ? 'true' : 'false');
   });
   renderTracks(releases[activeSlide]);
-  position.textContent = `${String(activeSlide + 1).padStart(2, '0')} / ${String(cards.length).padStart(2, '0')}`;
+  position.textContent = `${String(group.indexOf(activeSlide) + 1).padStart(2, '0')} / ${String(group.length).padStart(2, '0')}`;
 }
 
 if (cards.length) {
@@ -235,11 +247,13 @@ if (cards.length) {
     dot.addEventListener('click', () => showSlide(index));
     dots.append(dot);
   });
-  document.querySelector('#slide-prev').addEventListener('click', () => showSlide(activeSlide - 1));
-  document.querySelector('#slide-next').addEventListener('click', () => showSlide(activeSlide + 1));
+  document.querySelector('#slide-prev').addEventListener('click', () => step(-1));
+  document.querySelector('#slide-next').addEventListener('click', () => step(1));
 
   const edenIndex = releases.findIndex(item => item.label === 'ED:EN');
-  document.querySelector('#main-label').onclick = () => showSlide(0);
+  document.querySelectorAll('header [href="#inicio"]').forEach(link => {
+    link.onclick = () => { showSlide(0); window.scrollTo(0,0); };
+  });
   document.querySelector('#eden-label').onclick = () => showSlide(edenIndex);
   const overIndex = releases.findIndex(item => item.label === 'OVERDRIVE');
   document.querySelector('#overdrive-label').onclick = () => showSlide(overIndex);
@@ -252,6 +266,7 @@ if (cards.length) {
   document.querySelector('#neo-label').onclick = () => showSlide(neoIndex);
   showSlide(location.hash === '#neo' ? neoIndex : location.hash === '#selecteur' ? clubIndex : location.hash === '#overdrive' ? overIndex : location.hash === '#eden' ? edenIndex : 0);
   window.addEventListener('hashchange', () => {
+    if (location.hash === '#inicio') showSlide(0);
     if (location.hash === '#neo') showSlide(neoIndex);
     if (location.hash === '#selecteur') showSlide(clubIndex);
     if (location.hash === '#eden') showSlide(edenIndex);
@@ -268,14 +283,14 @@ if (cards.length) {
     const deltaX = event.changedTouches[0].screenX - startX;
     const deltaY = event.changedTouches[0].screenY - startY;
     if (Math.abs(deltaX) > 55 && Math.abs(deltaX) > Math.abs(deltaY) * 1.5) {
-      showSlide(activeSlide + (deltaX < 0 ? 1 : -1));
+      step(deltaX < 0 ? 1 : -1);
     }
   }, { passive: true });
 
   document.addEventListener('keydown', (event) => {
     if (event.altKey || event.ctrlKey || event.metaKey || event.target.closest('input, textarea, select')) return;
-    if (event.key === 'ArrowLeft') showSlide(activeSlide - 1);
-    if (event.key === 'ArrowRight') showSlide(activeSlide + 1);
+    if (event.key === 'ArrowLeft') step(-1);
+    if (event.key === 'ArrowRight') step(1);
   });
 }
 
