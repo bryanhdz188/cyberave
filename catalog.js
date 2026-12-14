@@ -1,0 +1,91 @@
+// Add each verified release here. Platform buttons appear only when a URL is supplied.
+// A track can also include an audioUrl later if an audio player is added.
+const releases = [
+  {
+    artist: 'B-I',
+    title: 'GRAND PRIX EP',
+    type: 'EP',
+    cover: 'assets/bi-cover.png',
+    platforms: {},
+    tracks: [
+      { title: 'Formula X1 - Intro', duration: '3:32' },
+      { title: 'Player Selection', duration: '6:01' },
+      { title: 'Grand Prix', duration: '3:59' },
+      { title: 'Xeno Race', duration: '3:01' },
+      { title: 'Dominator', duration: '3:36' }
+    ]
+  }
+];
+
+const list = document.querySelector('#release-list');
+document.querySelector('#year').textContent = new Date().getFullYear();
+document.querySelector('#release-total').textContent = `${String(releases.length).padStart(2, '0')} ${releases.length === 1 ? 'RELEASE' : 'RELEASES'}`;
+
+function node(tag, className, value) {
+  const element = document.createElement(tag);
+  if (className) element.className = className;
+  if (value !== undefined) element.textContent = value;
+  return element;
+}
+
+function waveform(seed) {
+  const wave = node('div', 'waveform');
+  wave.setAttribute('aria-hidden', 'true');
+  for (let i = 0; i < 70; i++) {
+    const bar = document.createElement('span');
+    const value = Math.abs(Math.sin((i + 1) * (seed * .13 + .63)) * Math.cos(i * .27 + seed));
+    bar.style.setProperty('--h', `${Math.round(12 + value * 75)}%`);
+    wave.append(bar);
+  }
+  return wave;
+}
+
+for (const [index, release] of releases.entries()) {
+  const card = node('article', 'release');
+  const visual = node('div', 'release-visual');
+  const cover = node('div', 'cover-wrap');
+  const image = document.createElement('img');
+  image.src = release.cover;
+  image.alt = `Portada de ${release.artist} - ${release.title}`;
+  image.loading = index === 0 ? 'eager' : 'lazy';
+  cover.append(image, node('span', 'cover-corner', 'CYBERAVE / RELEASE'));
+  const visualMeta = node('div', 'visual-meta');
+  visualMeta.append(node('span', '', `CR-${String(index + 1).padStart(3, '0')}`), node('span', '', 'SONIDO DEL FUTURO'));
+  visual.append(cover, visualMeta);
+
+  const content = node('div', 'release-content');
+  const top = node('div', 'release-top');
+  top.append(node('span', 'release-number', `[ ${String(index + 1).padStart(3, '0')} ]`), node('span', 'release-type', release.type || 'RELEASE'));
+  content.append(top, node('p', 'release-artist', release.artist), node('h2', 'release-title', release.title), node('p', 'release-sub', `${release.tracks.length} pistas · ${release.artist}`));
+
+  const trackHead = node('div', 'track-head');
+  trackHead.append(node('span', '', '#'), node('span', '', 'TÍTULO'), node('span', '', 'SOUNDWAVE'), node('span', '', '◷'));
+  content.append(trackHead);
+  release.tracks.forEach((track, trackIndex) => {
+    const row = node('div', 'track');
+    const title = node('div', 'track-title', track.title);
+    title.append(node('small', '', release.artist));
+    row.append(node('span', 'track-no', String(trackIndex + 1).padStart(2, '0')), title, waveform(trackIndex + index * 7 + 1), node('span', 'track-time', track.duration));
+    content.append(row);
+  });
+
+  const platforms = node('div', 'platforms');
+  platforms.append(node('span', 'platform-label', 'ESCUCHA EN TU PLATAFORMA'));
+  const links = node('div', 'platform-list');
+  const available = Object.entries(release.platforms).filter(([, url]) => url);
+  if (available.length) {
+    for (const [name, url] of available) {
+      const link = node('a', 'platform-link', `${name.toUpperCase()} ↗`);
+      link.href = url;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      links.append(link);
+    }
+  } else {
+    links.append(node('span', 'pending-links', 'ENLACES PRÓXIMAMENTE'));
+  }
+  platforms.append(links);
+  content.append(platforms);
+  card.append(visual, content);
+  list.append(card);
+}
