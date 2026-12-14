@@ -88,8 +88,11 @@ for (const release of releases) {
   tracks.href = '#tracks';
   const next = node('button','','SIGUIENTE EP →');
   next.onclick = () => showSlide(activeSlide + 1);
-  copy.append(node('p','','CYBERAVE  //  EVENTO + DISQUERA'),node('strong','',release.artist),title,tracks,next);
-  card.append(art,copy);
+  const stage = node('div','stage');
+  stage.style.setProperty('--art', 'url("' + release.cover + '")');
+  stage.append(art);
+  copy.append(node('strong','',release.artist),title,tracks,next);
+  card.append(stage,copy);
   list.append(card);
 }
 
