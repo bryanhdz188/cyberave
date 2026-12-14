@@ -41,6 +41,19 @@ const releases = [
       { title: 'Human Transmission', duration: '5:39' },
       { title: 'Speed Of Light', duration: '3:57' }
     ]
+  },
+  {
+    artist: 'B-I',
+    title: 'CYBERMETHOD',
+    type: 'RELEASE',
+    cover: 'assets/bi-cybermethod-cover.png',
+    platforms: {},
+    tracks: [
+      { title: 'Charging Station', duration: '4:17' },
+      { title: 'Logic Tech', duration: '5:08' },
+      { title: 'Synergic', duration: '5:22' },
+      { title: 'Virus', duration: '5:24' }
+    ]
   }
 ];
 
