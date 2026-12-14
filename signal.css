@@ -5,7 +5,6 @@ body{background:#090a0d;color:white;font:16px Arial,sans-serif}
 a,button{cursor:pointer;text-decoration:none;color:inherit;font:bold 13px Arial;background:none;border:none;padding:0}
 header,nav,.controls,#slide-dots,.track{display:flex;align-items:center}
 header{position:relative;flex-direction:column;gap:14px;background:var(--y);padding:22px 0 0;color:black}
-h1{font:1000 min(10vw,9svh,100px)/1 Michroma,Arial;letter-spacing:-.095em;transform:skew(-17deg) scaleX(1.12);padding-right:.1em;text-shadow:2px 2px #00ecff,-2px -1px #ff4080}
 header nav{background:black;color:white;clip-path:var(--cut)}
 header a{padding:15px clamp(7px,2.5vw,50px);font-size:clamp(10px,1vw,13px);white-space:nowrap}
 #eventos{text-align:center;padding:60px 5%}
@@ -78,7 +77,6 @@ small{display:block;color:#bcc0c9}
 .labels button{padding:7px 16px;letter-spacing:.14em;font-size:11px}
 .labels [aria-pressed=true]{background:black;color:var(--y);border-radius:20px}
 .eden{--y:#99f6dc;background:#031a17}
-.eden h1{text-shadow:2px 2px #6ad6c0}
 .eden .stage img{width:min(88vw,calc(var(--size)*1.784));height:auto;box-shadow:0 0 0 2px #103931,0 12px 30px #01382b66}
 .eden canvas{display:none}
 .eden .stage:after{background:radial-gradient(ellipse,#62ffe44d,transparent 75%)}
@@ -88,7 +86,6 @@ small{display:block;color:#bcc0c9}
 @media(prefers-reduced-motion:no-preference){header,#release-list,#demos{transition:background-color .55s}}
 @media(max-width:380px){#slide-dots button{width:17px}}
 .overdrive{--y:#ff392a;background:#130505}
-.overdrive h1{text-shadow:3px 2px #ff9477,-2px -1px #fff}
 .overdrive .stage img{width:var(--size);height:var(--size);box-shadow:0 0 0 4px #100303,0 10px 30px #56000088}
 .overdrive .stage:before{filter:saturate(1.9) contrast(1.25)}
 .overdrive canvas{filter:grayscale(1);opacity:.45}
@@ -101,7 +98,6 @@ small{display:block;color:#bcc0c9}
 @media(max-width:480px){.labels button{padding:10px 6px;font-size:10px}.overdrive .copy button,.overdrive .copy a{padding:14px 9px;font-size:10px}}
 .selecteur{--y:#e6c3ff;background:#100918}
 .selecteur header,.selecteur #release-list{background:#180e25;color:#f7eaff}
-.selecteur h1{font-weight:400;text-shadow:none;transform:none;letter-spacing:.03em;font-size:min(8vw,6svh)}
 .selecteur .labels [aria-pressed=true],.selecteur .copy a{background:#f2d6b5;color:#241532}
 .selecteur canvas{display:none}
 .selecteur .stage img{width:var(--size);height:var(--size);box-shadow:0 0 0 1px #ebcead,0 12px 65px #a755ea50}
@@ -119,7 +115,6 @@ small{display:block;color:#bcc0c9}
 .selecteur .story{margin-top:25px;font:20px/1.65 Georgia;color:#e9d9f8}
 @media(max-width:560px){.labels{font-size:9px;letter-spacing:0}.labels button{font-size:clamp(8px,2.35vw,11px);letter-spacing:.04em;padding:10px 4px}.selecteur .copy button,.selecteur .copy a{padding:14px 9px;font-size:10px}#slide-dots button{width:clamp(13px,4vw,20px)}}
 :is(.lab,.neo),:is(.lab,.neo) header,:is(.lab,.neo) #release-list,:is(.lab,.neo) #demos{--y:white;background:black;color:white}
-:is(.lab,.neo) h1{transform:none;text-shadow:none}
 :is(.lab,.neo) .labels [aria-pressed=true],:is(.lab,.neo) .copy a,:is(.lab,.neo) #demos a,:is(.lab,.neo) #slide-dots .is-active:before{background:white;color:black;border-radius:0}
 :is(.lab,.neo) .stage img{width:var(--size);height:var(--size);box-shadow:0 0 0 1px #777}
 :is(.lab,.neo) canvas{filter:grayscale(1)}
@@ -136,3 +131,7 @@ header h1 a,header h1 a:hover{font:inherit;color:inherit;padding:0}#slide-dots b
 :is(.lab,.neo) .copy strong:before,:is(.lab,.neo) .copy strong:after{display:none}
 .lab .labels [aria-pressed=true],.lab .copy a,.lab #slide-dots .is-active:before{background:#ffad36}
 @media(max-width:420px){.labels{display:flex;justify-content:center;align-items:center;flex-wrap:wrap}.labels button{font-size:clamp(8px,2.45vw,10px);padding:12px 4px}}
+header h1{width:min(88vw,clamp(540px,88svh,890px));line-height:0;margin:6px auto 2px}
+header h1 a,header h1 img{display:block;width:100%;height:auto}
+:is(.lab,.neo,.selecteur) header h1 img{filter:invert(1)}
+header h1 a:focus-visible{outline:2px solid currentColor;outline-offset:5px}

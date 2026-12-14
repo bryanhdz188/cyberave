@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 870 84" role="img" aria-labelledby="name">
+  <title id="name">CYBERAVE</title>
+  <g transform="translate(23 5) skewX(-14)" fill-rule="evenodd">
+    <path d="M99 0 87 16H28L20 24V50L28 58H99L87 74H17L0 57V17L17 0Z"/>
+    <path transform="translate(103)" d="M0 0H25L51 29 77 0H101L61 45V74H41V45Z"/>
+    <path transform="translate(210)" d="M0 0H80L94 14V29L85 37 96 46V60L82 74H0V43H20V59H71L76 54V48L71 44H33L23 30H70L74 26V19L70 15H20V31H0Z"/>
+    <path id="e" transform="translate(316)" d="M0 0H96L84 16H0ZM0 29H81L69 44H20V58H96L84 74H0Z"/>
+    <path transform="translate(419)" d="M0 0H81L96 15V34L82 48H70L99 74H71L29 34H71L76 29V21L71 16H20V74H0Z"/>
+    <path transform="translate(522)" d="M0 74 44 0H65L110 74H87L79 60H42L51 45H70L54 18 23 74Z"/>
+    <path transform="translate(625)" d="M0 0H23L55 55 87 0H110L65 74H44Z"/>
+    <use href="#e" x="422"/>
+  </g>
+</svg>
