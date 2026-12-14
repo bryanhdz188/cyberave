@@ -118,15 +118,20 @@ small{display:block;color:#bcc0c9}
 .selecteur #demos{background:#38204f;color:white}
 .selecteur .story{margin-top:25px;font:20px/1.65 Georgia;color:#e9d9f8}
 @media(max-width:560px){.labels{font-size:9px;letter-spacing:0}.labels button{font-size:clamp(8px,2.35vw,11px);letter-spacing:.04em;padding:10px 4px}.selecteur .copy button,.selecteur .copy a{padding:14px 9px;font-size:10px}#slide-dots button{width:clamp(13px,4vw,20px)}}
-.neo,.neo header,.neo #release-list,.neo #demos{--y:white;background:black;color:white}
-.neo h1{transform:none;text-shadow:none}
-.neo .labels [aria-pressed=true],.neo .copy a,.neo #demos a,.neo #slide-dots .is-active:before{background:white;color:black;border-radius:0}
-.neo .stage img{width:min(94vw,calc(var(--size)*1.78));height:auto;box-shadow:0 0 0 1px #777}
-.neo canvas{filter:grayscale(1)}
-.neo .copy h2{font:900 clamp(50px,8vw,100px)/1 Arial;letter-spacing:-.06em;transform:none}
-.neo .copy strong{margin:15px auto 24px}
-.neo .copy button{background:#242424;color:white}
-.neo #slide-dots button:before{background:#555}
-.neo #demos{border-block:1px solid #555;clip-path:none}
-@media(max-width:680px){.labels button{padding:10px 3px;font-size:clamp(8px,2.2vw,11px);letter-spacing:0}.labels{font-size:8px;letter-spacing:0}#slide-dots button{width:4vw}.neo .copy button,.neo .copy a{padding:14px 9px;font-size:10px}}
+.lab,.lab header,.lab #release-list,.lab #demos{--y:white;background:black;color:white}
+.lab h1{transform:none;text-shadow:none}
+.lab .labels [aria-pressed=true],.lab .copy a,.lab #demos a,.lab #slide-dots .is-active:before{background:white;color:black;border-radius:0}
+.lab .stage img{width:min(94vw,calc(var(--size)*1.78));height:auto;box-shadow:0 0 0 1px #777}
+.lab canvas{filter:grayscale(1)}
+.lab .copy h2{font:900 clamp(50px,8vw,100px)/1 Arial;letter-spacing:-.06em;transform:none}
+.lab .copy strong{margin:15px auto 24px}
+.lab .copy button{background:#242424;color:white}
+.lab #slide-dots button:before{background:#555}
+.lab #demos{border-block:1px solid #555;clip-path:none}
+@media(max-width:680px){.labels button{padding:10px 3px;font-size:clamp(8px,2.2vw,11px);letter-spacing:0}.labels{font-size:8px;letter-spacing:0}#slide-dots button{width:4vw}.lab .copy button,.lab .copy a{padding:14px 9px;font-size:10px}}
 header h1 a,header h1 a:hover{font:inherit;color:inherit;padding:0}#slide-dots button[hidden]{display:none}header nav [aria-current="page"]{color:var(--y)}
+
+.lab .hardware{color:#ffad36;letter-spacing:.22em}
+.lab .copy strong{font-size:clamp(11px,1.6vw,16px);line-height:1.7;letter-spacing:.1em}
+.lab .copy strong:before,.lab .copy strong:after{display:none}
+.lab .labels [aria-pressed=true],.lab .copy a,.lab #slide-dots .is-active:before{background:#ffad36}

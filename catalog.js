@@ -71,7 +71,7 @@ const releases = [
       { title: 'Soleil de Verre', duration: '6:09' }
     ]
   }
-, { artist: 'CYBERAVE', title: 'N.E.O', label: 'N.E.O', showcase: true, cover: 'assets/neo.png' }
+, { artist: 'CYBERAVE', title: 'L.A.B', label: 'L.A.B', showcase: true, cover: 'assets/lab.png' }
 ];
 
 const list = document.querySelector('#release-list');
@@ -125,7 +125,7 @@ for (const release of releases) {
   stage.style.setProperty('--art', 'url("' + release.cover + '")');
   stage.append(art);
   if (release.concept) {
-    next.textContent = 'N.E.O →';
+    next.textContent = 'L.A.B →';
     copy.append(node('p','signature','SÉLECTEUR · SUBSELLO DE CYBERAVE'),
       node('strong','',release.artist),title,
       node('p','genre','MELODIC HOUSE  /  HOUSE FUTURISTA'),
@@ -135,14 +135,15 @@ for (const release of releases) {
     continue;
   }
   if (release.showcase) {
-    const bunker = release.label === 'N.E.O';
-    art.alt = bunker ? 'Cabina de DJ bajo un anillo de luz en un club subterráneo' : 'Piloto con audífonos rojos acelerando junto a una turbina incandescente';
+    const isLab = release.label === 'L.A.B';
+    art.alt = isLab ? 'Cabina de DJ bajo un anillo de luz en un club subterrálab' : 'Piloto con audífonos rojos acelerando junto a una turbina incandescente';
     const submit = node('a','','ENVIAR DEMO ↓');
     submit.href = '#demos';
-    next.textContent = bunker ? 'VOLVER A CYBERAVE →' : 'SÉLECTEUR →';
-    if (bunker) next.onclick = () => showSlide(0);
+    next.textContent = isLab ? 'VOLVER A CYBERAVE →' : 'SÉLECTEUR →';
+    if (isLab) copy.append(node('p','hardware','HARDWARE  //  LIVE SETS'));
+    if (isLab) next.onclick = () => showSlide(0);
     copy.append(node('p','signature','SUBSELLO DE CYBERAVE'),title,
-      node('strong','',bunker ? 'TECHNO / BREAKS' : 'HARD TECHNO / DUBSTEP'),submit,next);
+      node('strong','',isLab ? 'BREAKS / ELECTRÓNICA EXPERIMENTAL / CYBER' : 'HARD TECHNO / DUBSTEP'),submit,next);
     card.append(stage,copy);
     list.append(card);
     continue;
@@ -172,7 +173,7 @@ function renderTracks(release) {
   document.querySelector('#demos p').textContent = release.showcase
     ? '¿Produces hard techno o dubstep? Mándanos un enlace privado por Instagram y escribe OVERDRIVE en tu mensaje.'
     : release.label ? 'Compártenos un enlace privado a tu música por mensaje directo.' : 'Buscamos música con sonido cyber. Mándanos un enlace privado a tu demo por Instagram.';
-  if (release.label === 'N.E.O') document.querySelector('#demos p').textContent = '¿Produces techno o breaks? Envía un enlace privado por Instagram con N.E.O en el mensaje.';
+  if (release.label === 'L.A.B') document.querySelector('#demos p').textContent = '¿Haces breaks, electrónica experimental o cyber con hardware? Queremos escuchar tus producciones y sesiones en vivo. Envía un enlace privado por Instagram con L.A.B en el mensaje.';
   if (release.showcase) return;
   if (release.concept) document.querySelector('#demos p').textContent = 'Para SÉLECTEUR buscamos melodic house y house futurista. Envíanos un enlace privado con el nombre del sello por Instagram.';
   document.querySelector('#tracks h2').textContent = release.tracks.length ? 'PISTAS' : 'ED:EN';
@@ -214,15 +215,15 @@ function showSlide(next) {
   const club = releases[activeSlide].label === 'SÉLECTEUR';
   document.body.classList.toggle('selecteur',club);
   document.querySelector('#selecteur-label').setAttribute('aria-pressed',String(club));
-  const neo = releases[activeSlide].label === 'N.E.O';
-  document.body.classList.toggle('neo',neo);
-  document.querySelector('#neo-label').setAttribute('aria-pressed',String(neo));
-  const hash = neo ? '#neo' : club ? '#selecteur' : over ? '#overdrive' : eden ? '#eden' : '#inicio';
-  if (neo || club || over || eden || ['#neo','#eden','#overdrive','#selecteur'].includes(location.hash)) history.replaceState(null,'',hash);
+  const lab = releases[activeSlide].label === 'L.A.B';
+  document.body.classList.toggle('lab',lab);
+  document.querySelector('#lab-label').setAttribute('aria-pressed',String(lab));
+  const hash = lab ? '#lab' : club ? '#selecteur' : over ? '#overdrive' : eden ? '#eden' : '#inicio';
+  if (lab || club || over || eden || ['#lab','#eden','#overdrive','#selecteur'].includes(location.hash)) history.replaceState(null,'',hash);
   document.querySelector('#overdrive-label').setAttribute('aria-pressed',String(over));
   document.querySelector('nav [href="#inicio"]').setAttribute('aria-current',hash === '#inicio' ? 'page' : 'false');
   document.querySelector('#eden-label').setAttribute('aria-pressed',String(eden));
-  document.querySelector('meta[name="theme-color"]').content = neo ? '#000000' : club ? '#180e25' : over ? '#ff392a' : eden ? '#99f6dc' : '#fff824';
+  document.querySelector('meta[name="theme-color"]').content = lab ? '#000000' : club ? '#180e25' : over ? '#ff392a' : eden ? '#99f6dc' : '#fff824';
   cards.forEach((card, index) => {
     const selected = index === activeSlide;
     card.classList.toggle('is-active', selected);
@@ -262,12 +263,12 @@ if (cards.length) {
   });
   const clubIndex = releases.findIndex(item => item.label === 'SÉLECTEUR');
   document.querySelector('#selecteur-label').onclick = () => showSlide(clubIndex);
-  const neoIndex = releases.findIndex(item => item.label === 'N.E.O');
-  document.querySelector('#neo-label').onclick = () => showSlide(neoIndex);
-  showSlide(location.hash === '#neo' ? neoIndex : location.hash === '#selecteur' ? clubIndex : location.hash === '#overdrive' ? overIndex : location.hash === '#eden' ? edenIndex : 0);
+  const labIndex = releases.findIndex(item => item.label === 'L.A.B');
+  document.querySelector('#lab-label').onclick = () => showSlide(labIndex);
+  showSlide(['#lab','#neo'].includes(location.hash) ? labIndex : location.hash === '#selecteur' ? clubIndex : location.hash === '#overdrive' ? overIndex : location.hash === '#eden' ? edenIndex : 0);
   window.addEventListener('hashchange', () => {
     if (location.hash === '#inicio') showSlide(0);
-    if (location.hash === '#neo') showSlide(neoIndex);
+    if (['#lab','#neo'].includes(location.hash)) showSlide(labIndex);
     if (location.hash === '#selecteur') showSlide(clubIndex);
     if (location.hash === '#eden') showSlide(edenIndex);
     if (location.hash === '#overdrive') showSlide(overIndex);
