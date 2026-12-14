@@ -44,8 +44,8 @@ const releases = [
   },
   {
     artist: 'B-I',
-    title: 'CYBERMETHOD',
-    type: 'RELEASE',
+    title: 'CYBERMETHOD EP',
+    type: 'EP',
     cover: 'assets/bi-cybermethod-cover.png',
     platforms: {},
     tracks: [
