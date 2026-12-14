@@ -14,6 +14,19 @@ const releases = [
       { title: 'Xeno Race', duration: '3:01' },
       { title: 'Dominator', duration: '3:36' }
     ]
+  },
+  {
+    artist: 'B-I',
+    title: 'SPEEDRUN EP',
+    type: 'EP',
+    cover: 'assets/bi-speedrun-cover.png',
+    platforms: {},
+    tracks: [
+      { title: 'Persecution', artist: 'Bhyos, B-I', duration: '5:11' },
+      { title: 'Black Sunshine', artist: 'Bhyos, B-I', duration: '4:59' },
+      { title: 'Speedrun', artist: 'Bhyos, B-I', duration: '2:29' },
+      { title: 'Detroit2055', artist: 'Bhyos, B-I', duration: '3:25' }
+    ]
   }
 ];
 
@@ -64,7 +77,7 @@ for (const [index, release] of releases.entries()) {
   release.tracks.forEach((track, trackIndex) => {
     const row = node('div', 'track');
     const title = node('div', 'track-title', track.title);
-    title.append(node('small', '', release.artist));
+    title.append(node('small', '', track.artist || release.artist));
     row.append(node('span', 'track-no', String(trackIndex + 1).padStart(2, '0')), title, waveform(trackIndex + index * 7 + 1), node('span', 'track-time', track.duration));
     content.append(row);
   });
