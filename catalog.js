@@ -27,6 +27,14 @@ const releases = [
       { title: 'Speedrun', artist: 'Bhyos, B-I', duration: '2:29' },
       { title: 'Detroit2055', artist: 'Bhyos, B-I', duration: '3:25' }
     ]
+  },
+  {
+    artist: 'B-I',
+    title: 'INTRUSER EP',
+    type: 'EP',
+    cover: 'assets/bi-intruser-cover.png',
+    platforms: {},
+    tracks: []
   }
 ];
 
@@ -69,11 +77,15 @@ for (const [index, release] of releases.entries()) {
   const content = node('div', 'release-content');
   const top = node('div', 'release-top');
   top.append(node('span', 'release-number', `[ ${String(index + 1).padStart(3, '0')} ]`), node('span', 'release-type', release.type || 'RELEASE'));
-  content.append(top, node('p', 'release-artist', release.artist), node('h2', 'release-title', release.title), node('p', 'release-sub', `${release.tracks.length} pistas · ${release.artist}`));
+  content.append(top, node('p', 'release-artist', release.artist), node('h2', 'release-title', release.title));
+  if (release.tracks.length) content.append(node('p', 'release-sub', `${release.tracks.length} pistas · ${release.artist}`));
+  else content.append(node('p', 'release-sub', 'Tracklist próximamente'));
 
-  const trackHead = node('div', 'track-head');
-  trackHead.append(node('span', '', '#'), node('span', '', 'TÍTULO'), node('span', '', 'SOUNDWAVE'), node('span', '', '◷'));
-  content.append(trackHead);
+  if (release.tracks.length) {
+    const trackHead = node('div', 'track-head');
+    trackHead.append(node('span', '', '#'), node('span', '', 'TÍTULO'), node('span', '', 'SOUNDWAVE'), node('span', '', '◷'));
+    content.append(trackHead);
+  }
   release.tracks.forEach((track, trackIndex) => {
     const row = node('div', 'track');
     const title = node('div', 'track-title', track.title);
