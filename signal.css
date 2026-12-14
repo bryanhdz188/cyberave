@@ -97,13 +97,13 @@ small{display:block;color:#bcc0c9}
 .overdrive .copy a:hover,.overdrive #demos a:hover{color:black}
 @media(max-width:480px){.labels button{padding:10px 6px;font-size:10px}.overdrive .copy button,.overdrive .copy a{padding:14px 9px;font-size:10px}}
 .selecteur{--y:#e6c3ff;background:#100918}
-.selecteur header,.selecteur #release-list{background:#180e25;color:#f7eaff}
+.selecteur header,.selecteur #release-list{background:#341552;color:#f7eaff}
 .selecteur .labels [aria-pressed=true],.selecteur .copy a{background:#f2d6b5;color:#241532}
-.selecteur #release-list{background:radial-gradient(ellipse 80% 48% at 50% 28%,#592582,#30144d 60%,#180e25)}
-.selecteur canvas{clip-path:none;filter:grayscale(1) sepia(1) saturate(5) hue-rotate(219deg);opacity:.65;mask-image:linear-gradient(transparent,#000 13% 87%,transparent)}
+.selecteur #release-list{background:linear-gradient(#341552,#552180 26%,#2b103f 78%,#1a0928)}
+.selecteur canvas{filter:grayscale(1) sepia(1) saturate(5) hue-rotate(219deg);opacity:.65}
 .selecteur .stage img{width:var(--size);height:var(--size);box-shadow:0 0 0 1px #ebcead,0 12px 65px #a755ea50}
-.selecteur .stage:before{filter:blur(12px);opacity:.55;clip-path:none}
-.selecteur .stage:after,.selecteur strong:before,.selecteur strong:after{display:none}
+.selecteur .stage:before{filter:saturate(1.3) brightness(.85)}
+.selecteur strong:before,.selecteur strong:after{background:repeating-linear-gradient(110deg,#efccae 0 4px,transparent 4px 6px)}
 .selecteur .signature{color:#efccae;letter-spacing:.22em}
 .selecteur strong{font:13px Arial;letter-spacing:.35em}
 .selecteur h2{font:normal min(10vw,7svh) Georgia,serif;letter-spacing:.09em;transform:none}
@@ -115,10 +115,15 @@ small{display:block;color:#bcc0c9}
 .selecteur #demos{background:#38204f;color:white}
 .selecteur .story{margin-top:25px;font:20px/1.65 Georgia;color:#e9d9f8}
 @media(max-width:560px){.labels{font-size:9px;letter-spacing:0}.labels button{font-size:clamp(8px,2.35vw,11px);letter-spacing:.04em;padding:10px 4px}.selecteur .copy button,.selecteur .copy a{padding:14px 9px;font-size:10px}#slide-dots button{width:clamp(13px,4vw,20px)}}
-:is(.lab,.neo),:is(.lab,.neo) header,:is(.lab,.neo) #release-list,:is(.lab,.neo) #demos{--y:white;background:black;color:white}
-:is(.lab,.neo) .labels [aria-pressed=true],:is(.lab,.neo) .copy a,:is(.lab,.neo) #demos a,:is(.lab,.neo) #slide-dots .is-active:before{background:white;color:black;border-radius:0}
+.lab{--y:#caff22}
+.neo{--y:#39ff83}
+.neo,.neo header,.neo #release-list,.neo #demos{background:black;color:var(--y)}
+.neo .labels [aria-pressed=true],.neo .copy a,.neo #demos a,.neo #slide-dots .is-active:before{background:var(--y);color:black;border-radius:0}
 :is(.lab,.neo) .stage img{width:var(--size);height:var(--size);box-shadow:0 0 0 1px #777}
-:is(.lab,.neo) canvas{filter:grayscale(1)}
+.lab canvas{filter:grayscale(1)}
+.neo .stage:before{filter:brightness(.32)}
+.neo canvas{opacity:.95}
+.neo header nav,.neo .copy button{color:var(--y);font-family:monospace}
 :is(.lab,.neo) .copy h2{font:900 clamp(50px,8vw,100px)/1 Arial;letter-spacing:-.06em;transform:none}
 :is(.lab,.neo) .copy strong{margin:15px auto 24px}
 :is(.lab,.neo) .copy button{background:#242424;color:white}
@@ -127,12 +132,13 @@ small{display:block;color:#bcc0c9}
 @media(max-width:680px){.labels button{padding:10px 3px;font-size:clamp(8px,2.2vw,11px);letter-spacing:0}.labels{font-size:8px;letter-spacing:0}#slide-dots button{width:4vw}:is(.lab,.neo) .copy button,:is(.lab,.neo) .copy a{padding:14px 9px;font-size:10px}}
 header h1 a,header h1 a:hover{font:inherit;color:inherit;padding:0}#slide-dots button[hidden]{display:none}header nav [aria-current="page"]{color:var(--y)}
 
-:is(.lab,.neo) .hardware{color:#ffad36;letter-spacing:.22em}
+.lab .hardware{color:#213000;letter-spacing:.22em}
 :is(.lab,.neo) .copy strong{font-size:clamp(11px,1.6vw,16px);line-height:1.7;letter-spacing:.1em}
 :is(.lab,.neo) .copy strong:before,:is(.lab,.neo) .copy strong:after{display:none}
-.lab .labels [aria-pressed=true],.lab .copy a,.lab #slide-dots .is-active:before{background:#ffad36}
+.lab #slide-dots .is-active:before{background:black}
 @media(max-width:420px){.labels{display:flex;justify-content:center;align-items:center;flex-wrap:wrap}.labels button{font-size:clamp(8px,2.45vw,10px);padding:12px 4px}}
 header h1{width:min(88vw,clamp(540px,88svh,890px));line-height:0;margin:6px auto 2px}
 header h1 a,header h1 img{display:block;width:100%;height:auto}
-:is(.lab,.neo,.selecteur) header h1 img{filter:invert(1)}
+.selecteur header h1 img{filter:invert(1)}
+.neo header h1 img{filter:brightness(0) saturate(100%) invert(80%) sepia(95%) saturate(1200%) hue-rotate(76deg)}
 header h1 a:focus-visible{outline:2px solid currentColor;outline-offset:5px}

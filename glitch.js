@@ -27,6 +27,24 @@
 
   function draw() {
     frame++;
+    if (document.body.classList.contains('neo')) {
+      ctx.fillStyle = '#000';
+      ctx.fillRect(0, 0, width, height);
+      const size = Math.max(14, Math.round(width / 88));
+      ctx.font = size + 'px monospace';
+      const glyphs = '01ABCDEF<>/+=';
+      const rows = Math.ceil(height / size) + 12;
+      for (let x = 0; x * size < width; x++) {
+        const head = (x * 37 + Math.floor(frame / (3 + x % 5))) % rows;
+        for (let i = 0; i < 12; i++) {
+          const y = head - i;
+          if (y < 0) continue;
+          ctx.fillStyle = i ? 'rgba(0,255,95,' + (12-i)/18 + ')' : '#91ffb2';
+          ctx.fillText(glyphs[(x*17 + y*7 + head) % glyphs.length], x*size, y*size);
+        }
+      }
+      return;
+    }
     ctx.fillStyle = '#090610';
     ctx.fillRect(0, 0, width, height);
 
@@ -99,6 +117,7 @@
   if ('ResizeObserver' in window) new ResizeObserver(resize).observe(canvas);
   else window.addEventListener('resize', resize, { passive: true });
   document.addEventListener('visibilitychange', syncMotion);
+  new MutationObserver(syncMotion).observe(document.body, {attributes:true,attributeFilter:['class']});
   reduceMotion.addEventListener('change', syncMotion);
   if ('IntersectionObserver' in window) {
     const observer = new IntersectionObserver(([entry]) => {

@@ -227,7 +227,7 @@ function showSlide(next) {
   document.querySelector('#overdrive-label').setAttribute('aria-pressed',String(over));
   document.querySelector('nav [href="#inicio"]').setAttribute('aria-current',hash === '#inicio' ? 'page' : 'false');
   document.querySelector('#eden-label').setAttribute('aria-pressed',String(eden));
-  document.querySelector('meta[name="theme-color"]').content = (lab || neo) ? '#000000' : club ? '#180e25' : over ? '#ff392a' : eden ? '#99f6dc' : '#fff824';
+  document.querySelector('meta[name="theme-color"]').content = lab ? '#caff22' : neo ? '#000000' : club ? '#341552' : over ? '#ff392a' : eden ? '#99f6dc' : '#fff824';
   cards.forEach((card, index) => {
     const selected = index === activeSlide;
     card.classList.toggle('is-active', selected);
