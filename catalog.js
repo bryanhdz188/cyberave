@@ -172,13 +172,9 @@ for (const release of releases) {
 function renderTracks(release) {
   const songs = document.querySelector('#songs');
   document.querySelector('#tracks').hidden = !!release.showcase;
-  document.querySelector('#demos p').textContent = release.showcase
-    ? '¿Produces hard techno o dubstep? Mándanos un enlace privado por Instagram y escribe OVERDRIVE en tu mensaje.'
-    : release.label ? 'Compártenos un enlace privado a tu música por mensaje directo.' : 'Buscamos música con sonido cyber. Mándanos un enlace privado a tu demo por Instagram.';
-  if (release.label === 'L.A.B') document.querySelector('#demos p').textContent = '¿Haces breaks, electrónica experimental o cyber con hardware? Queremos escuchar tus producciones y sesiones en vivo. Envía un enlace privado por Instagram con L.A.B en el mensaje.';
-  if (release.label === 'N.E.O') document.querySelector('#demos p').textContent = '¿Produces techno? Envíanos un enlace privado por Instagram con N.E.O en el mensaje.';
+  const destination = document.querySelector('#destination');
+  if (!destination.dataset.manual) destination.value = release.label || 'CYBERAVE';
   if (release.showcase) return;
-  if (release.concept) document.querySelector('#demos p').textContent = 'Para SÉLECTEUR buscamos melodic house y house futurista. Envíanos un enlace privado con el nombre del sello por Instagram.';
   document.querySelector('#tracks h2').textContent = release.tracks.length ? 'PISTAS' : 'ED:EN';
   if (!release.tracks.length) {
     songs.replaceChildren(node('p','','MELODIC TECHNO  /  PROGRESSIVE HOUSE'),
@@ -298,10 +294,11 @@ if (cards.length) {
   }, { passive: true });
 
   document.addEventListener('keydown', (event) => {
-    if (event.altKey || event.ctrlKey || event.metaKey || event.target.closest('input, textarea, select')) return;
+    if (event.altKey || event.ctrlKey || event.metaKey || event.target.closest('input, textarea, select, form')) return;
     if (event.key === 'ArrowLeft') step(-1);
     if (event.key === 'ArrowRight') step(1);
   });
 }
+
 
 

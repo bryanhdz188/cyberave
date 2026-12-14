@@ -7,7 +7,7 @@
 <title>CYBERAVE — Releases</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Michroma&display=swap">
 <link rel="stylesheet" href="signal.css">
-</head>
+<link rel="stylesheet" href="venue.css"></head>
 <body id="releases">
 <header>
 <h1><a href="#inicio" aria-label="Cyberave, inicio">CYBERAVE</a></h1>
@@ -30,10 +30,43 @@
 </nav>
 </section>
 <section id="tracks"><h2>PISTAS</h2><div id="songs"></div><a href="#releases">↑ VOLVER AL RELEASE</a></section>
-<section id="demos"><h2>ENVÍA TU DEMO</h2><p>Compártenos un enlace privado a tu música por mensaje directo.</p><a href="https://www.instagram.com/cyb_rv/">ABRIR INSTAGRAM ↗</a></section>
-<section id="eventos"><h2>EVENTOS</h2><a href="https://www.instagram.com/cyb_rv/">VER ANUNCIOS EN INSTAGRAM ↗</a></section>
-</main>
+<section id="demos">
+<h2>ENVÍA TU DEMO</h2>
+<p>Comparte hasta cinco tracks con enlaces de escucha privados. Comprueba que abran sin pedir acceso.</p>
+<form id="demo-form" method="post" action="/api/demos">
+<fieldset>
+<div class="pair">
+<label>Artista o proyecto<input name="artist" required maxlength="100" autocomplete="nickname"></label>
+<label>Correo de contacto<input name="email" type="email" required maxlength="254" autocomplete="email"></label>
+</div>
+<label>Sello<select id="destination" name="label">
+<option value="CYBERAVE">CYBERAVE · Cyber</option>
+<option value="ED:EN">ED:EN · Melodic techno / Progressive house</option>
+<option value="OVERDRIVE">OVERDRIVE · Hard techno / Dubstep</option>
+<option value="SÉLECTEUR">SÉLECTEUR · Melodic house / House futurista</option>
+<option value="L.A.B">L.A.B · Breaks / Experimental / Hardware</option>
+<option value="N.E.O">N.E.O · Techno</option>
+</select></label>
+<input hidden name="website" tabindex="-1" autocomplete="off">
+<div id="entries"></div>
+<button id="add" type="button">＋ AÑADIR TRACK</button>
+<label>Mensaje (opcional)<textarea name="message" maxlength="800" rows="3" placeholder="Cuéntanos cómo hiciste tu música."></textarea></label>
+<small>El equipo de Cyberave guardará tus datos y enlaces para revisar tu música y contactarte.</small>
+<button class="submit">ENVIAR DEMO ↗</button>
+</fieldset>
+<output role="status"></output>
+</form>
+<template id="entry"><div class="entry"><div><b></b><button type="button">Quitar</button></div>
+<div class="pair"><label>Título<input required maxlength="120" name="title"></label><label>Enlace de escucha<input required type="url" name="link" maxlength="2048" pattern="https://.+" placeholder="https://…" title="Usa un enlace HTTPS"></label></div></div></template>
+</section>
+<section id="eventos">
+<h2>EVENTOS</h2><p>LOS ESCENARIOS DE CYBERAVE</p>
+<div id="stages"></div>
+<a href="https://www.instagram.com/cyb_rv/">VER ANUNCIOS EN INSTAGRAM ↗</a>
+</section>
+<script src="venue.js"></script></main>
 <script src="catalog.js"></script>
 <script src="glitch.js"></script>
 </body></html>
+
 

@@ -1,0 +1,7 @@
+CREATE TABLE IF NOT EXISTS demos (
+ id TEXT PRIMARY KEY,
+ received_at TEXT DEFAULT CURRENT_TIMESTAMP,
+ artist TEXT NOT NULL, email TEXT NOT NULL, label TEXT NOT NULL,
+ tracks TEXT NOT NULL, message TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS recent ON demos(email,received_at);

@@ -1,0 +1,8 @@
+name = "cyberave"
+pages_build_output_dir = "./dist"
+compatibility_date = "2026-09-01"
+
+[[d1_databases]]
+binding = "DEMOS"
+database_name = "cyberave-demos"
+database_id = "c1cf5289-f074-4877-b2f1-1a5dd342b1d6"

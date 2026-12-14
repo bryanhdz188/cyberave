@@ -1,0 +1,24 @@
+﻿#demo-form,#demos>p{max-width:760px;margin-inline:auto}
+#demo-form{text-align:left;color:white;background:#111116;padding:clamp(18px,4vw,42px);clip-path:var(--cut)}
+fieldset{min-width:0;border:none;padding:0;margin:0}
+.pair,#stages{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+#demo-form label{display:block;font:bold 14px Arial;margin-bottom:18px}
+#demo-form :is(input:not([hidden]),select,textarea){width:100%;display:block;background:#202026;border:1px solid #575761;color:white;font:16px Arial;padding:13px;margin-top:8px;border-radius:0}
+#demo-form :focus-visible{outline:2px solid var(--y)}
+.entry{border-top:1px solid #45454d;padding-top:10px}
+.entry>div:first-child{display:flex;justify-content:space-between;align-items:center;min-height:42px;color:var(--y);font:13px monospace}
+.entry button,#add{padding:12px 0;color:var(--y)}
+#add{margin-bottom:16px}
+#demo-form small{line-height:1.6;letter-spacing:0}
+.submit{width:100%;background:var(--y);color:black;padding:18px;clip-path:var(--cut);margin-top:20px}
+.submit:hover{background:white}
+output:not(:empty){display:block;overflow-wrap:anywhere;margin-top:20px;line-height:1.5}
+#eventos{background:#09090b;color:white}
+#stages{max-width:1120px;margin:36px auto;text-align:left}
+#stages article{border-top:2px solid var(--accent);background:#151519;clip-path:var(--cut)}
+#stages img{width:100%;height:clamp(175px,22vw,280px);object-fit:cover;object-position:50% 42%}
+#stages article div{padding:24px}
+#stages h3{font:clamp(22px,2.4vw,32px) Michroma,Arial;margin:0 0 10px;color:var(--accent)}
+#stages b{font:14px monospace}
+#stages p{font:16px/1.55 Arial;letter-spacing:0;color:#c9c9d0;margin-bottom:0}
+@media(max-width:730px){.pair,#stages{grid-template-columns:100%}.pair{gap:0}#stages article div{padding:18px}}
