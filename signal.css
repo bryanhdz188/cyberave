@@ -89,7 +89,7 @@ small{display:block;color:#bcc0c9}
 @media(max-width:380px){#slide-dots button{width:17px}}
 .overdrive{--y:#ff392a;background:#130505}
 .overdrive h1{text-shadow:3px 2px #ff9477,-2px -1px #fff}
-.overdrive .stage img{width:min(92vw,calc(var(--size)*1.78));height:auto;box-shadow:0 0 0 4px #100303,0 10px 30px #56000088}
+.overdrive .stage img{width:var(--size);height:var(--size);box-shadow:0 0 0 4px #100303,0 10px 30px #56000088}
 .overdrive .stage:before{filter:saturate(1.9) contrast(1.25)}
 .overdrive canvas{filter:grayscale(1);opacity:.45}
 .overdrive .copy h2{font-size:min(15vw,10svh,108px);transform:skew(-13deg);text-shadow:3px 2px #ffac8b;margin-bottom:6px}
@@ -104,7 +104,7 @@ small{display:block;color:#bcc0c9}
 .selecteur h1{font-weight:400;text-shadow:none;transform:none;letter-spacing:.03em;font-size:min(8vw,6svh)}
 .selecteur .labels [aria-pressed=true],.selecteur .copy a{background:#f2d6b5;color:#241532}
 .selecteur canvas{display:none}
-.selecteur .stage img{width:min(92vw,calc(var(--size)*1.78));height:auto;box-shadow:0 0 0 1px #ebcead,0 12px 65px #a755ea50}
+.selecteur .stage img{width:var(--size);height:var(--size);box-shadow:0 0 0 1px #ebcead,0 12px 65px #a755ea50}
 .selecteur .stage:before{filter:blur(12px);opacity:.55;clip-path:none}
 .selecteur .stage:after,.selecteur strong:before,.selecteur strong:after{display:none}
 .selecteur .signature{color:#efccae;letter-spacing:.22em}
@@ -121,7 +121,7 @@ small{display:block;color:#bcc0c9}
 :is(.lab,.neo),:is(.lab,.neo) header,:is(.lab,.neo) #release-list,:is(.lab,.neo) #demos{--y:white;background:black;color:white}
 :is(.lab,.neo) h1{transform:none;text-shadow:none}
 :is(.lab,.neo) .labels [aria-pressed=true],:is(.lab,.neo) .copy a,:is(.lab,.neo) #demos a,:is(.lab,.neo) #slide-dots .is-active:before{background:white;color:black;border-radius:0}
-:is(.lab,.neo) .stage img{width:min(94vw,calc(var(--size)*1.78));height:auto;box-shadow:0 0 0 1px #777}
+:is(.lab,.neo) .stage img{width:var(--size);height:var(--size);box-shadow:0 0 0 1px #777}
 :is(.lab,.neo) canvas{filter:grayscale(1)}
 :is(.lab,.neo) .copy h2{font:900 clamp(50px,8vw,100px)/1 Arial;letter-spacing:-.06em;transform:none}
 :is(.lab,.neo) .copy strong{margin:15px auto 24px}
