@@ -74,3 +74,16 @@ small{display:block;color:#bcc0c9}
 .price{font-size:15px}
 }
 @media(max-width:365px){.copy>.brands{grid-template-columns:repeat(2,1fr)}}
+.labels{font:12px monospace;letter-spacing:.1em}
+.labels button{padding:7px 16px;letter-spacing:.14em;font-size:11px}
+.labels [aria-pressed=true]{background:black;color:var(--y);border-radius:20px}
+.eden{--y:#99f6dc;background:#031a17}
+.eden h1{text-shadow:2px 2px #6ad6c0}
+.eden .stage img{width:min(88vw,calc(var(--size)*1.784));height:auto;box-shadow:0 0 0 2px #103931,0 12px 30px #01382b66}
+.eden canvas{display:none}
+.eden .stage:after{background:radial-gradient(ellipse,#62ffe44d,transparent 75%)}
+.eden .copy h2{font-family:Michroma,Arial;font-size:min(7vw,5svh,56px);transform:none}
+.signature{margin:0 0 12px;font-size:11px;letter-spacing:.18em}
+.story{max-width:580px;margin:0 auto 12px;line-height:1.6}
+@media(prefers-reduced-motion:no-preference){header,#release-list,#demos{transition:background-color .55s}}
+@media(max-width:380px){#slide-dots button{width:17px}}

@@ -54,6 +54,10 @@ const releases = [
       { title: 'Synergic', duration: '5:22' },
       { title: 'Virus', duration: '5:24' }
     ]
+  },
+  {
+    artist: 'AIONOS', title: 'SEED OF LIFE EP', label: 'ED:EN',
+    cover: 'assets/seed.png', platforms: {}, tracks: []
   }
 ];
 
@@ -107,6 +111,10 @@ for (const release of releases) {
   const stage = node('div','stage');
   stage.style.setProperty('--art', 'url("' + release.cover + '")');
   stage.append(art);
+  if (release.label) {
+    copy.append(node('p','signature','ED:EN  /  SUBSELLO DE CYBERAVE'));
+    tracks.textContent = 'DESCUBRE ED:EN ↓';
+  }
   const offer = node('div','offer');
   const order = node('a','order','PEDIR POR INSTAGRAM ↗');
   order.href = 'https://www.instagram.com/cyb_rv/';
@@ -124,6 +132,12 @@ for (const release of releases) {
 
 function renderTracks(release) {
   const songs = document.querySelector('#songs');
+  document.querySelector('#tracks h2').textContent = release.tracks.length ? 'PISTAS' : 'ED:EN';
+  if (!release.tracks.length) {
+    songs.replaceChildren(node('p','','MELODIC TECHNO  /  PROGRESSIVE HOUSE'),
+      node('div','story','ED:EN es el subsello melódico de Cyberave. En Seed of Life, una semilla viaja desde la Tierra hasta un exoplaneta. Animales robóticos dispersan sus semillas y, donde antes solo había roca, crece el primer bosque.'));
+    return;
+  }
   songs.replaceChildren(node('p','',release.artist + '  /  ' + release.title));
   release.tracks.forEach((track,i) => {
     const row = node('div','track');
@@ -140,6 +154,13 @@ let activeSlide = 0;
 
 function showSlide(next) {
   activeSlide = (next + cards.length) % cards.length;
+  const eden = releases[activeSlide].label === 'ED:EN';
+  document.body.classList.toggle('eden',eden);
+  if (location.hash === '#eden' && !eden) history.replaceState(null,'','#releases');
+  if (eden && location.hash !== '#eden') history.replaceState(null,'','#eden');
+  document.querySelector('#main-label').setAttribute('aria-pressed',String(!eden));
+  document.querySelector('#eden-label').setAttribute('aria-pressed',String(eden));
+  document.querySelector('meta[name="theme-color"]').content = eden ? '#99f6dc' : '#fff824';
   cards.forEach((card, index) => {
     const selected = index === activeSlide;
     card.classList.toggle('is-active', selected);
@@ -165,7 +186,13 @@ if (cards.length) {
   document.querySelector('#slide-prev').addEventListener('click', () => showSlide(activeSlide - 1));
   document.querySelector('#slide-next').addEventListener('click', () => showSlide(activeSlide + 1));
 
-  showSlide(0);
+  const edenIndex = releases.findIndex(item => item.label === 'ED:EN');
+  document.querySelector('#main-label').onclick = () => showSlide(0);
+  document.querySelector('#eden-label').onclick = () => showSlide(edenIndex);
+  showSlide(location.hash === '#eden' ? edenIndex : 0);
+  window.addEventListener('hashchange', () => {
+    if (location.hash === '#eden') showSlide(edenIndex);
+  });
 
   let startX = 0;
   let startY = 0;
