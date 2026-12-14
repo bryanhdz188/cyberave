@@ -1,54 +1,31 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="es">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#08090d">
-  <meta name="description" content="Releases de Cyberave. Explora la música del evento y disquera.">
-  <title>CYBERAVE — Releases</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Michroma&family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="catalog.css">
-  <link rel="stylesheet" href="slides.css">
-  <link rel="stylesheet" href="centered.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fff824">
+<title>CYBERAVE — Releases</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Michroma&display=swap">
+<link rel="stylesheet" href="signal.css">
 </head>
-<body>
-  <div class="screen-grain" aria-hidden="true"></div>
-  <header class="site-header">
-    <a class="brand" href="#releases" aria-label="Cyberave, releases">CYB<span>ER</span>AVE<sup>✳</sup></a>
-    <a class="social-link" href="https://www.instagram.com/cyb_rv/" target="_blank" rel="noopener noreferrer">INSTAGRAM ↗</a>
-  </header>
-
-  <main id="releases" class="catalog">
-    <div class="catalog-heading">
-      <div class="heading-meta"><span>CYBERAVE / EVENTO + DISQUERA</span><span>ARCHIVO SONORO</span></div>
-      <h1>CYBER<span>AVE</span><b>.</b></h1>
-      <div class="heading-bottom"><p>Un release a la vez. Todo nuestro sonido.</p><span>ARCHIVO / RELEASES</span></div>
-    </div>
-
-    <div class="catalog-bar">
-      <span><i class="live-dot"></i> RELEASES</span>
-      <nav class="slide-nav" aria-label="Navegar entre releases">
-        <button type="button" id="slide-prev" aria-label="Release anterior">←</button>
-        <div id="slide-dots" class="slide-dots" aria-label="Seleccionar release"></div>
-        <span id="slide-position" class="slide-position">01 / 04</span>
-        <button type="button" id="slide-next" aria-label="Release siguiente">→</button>
-      </nav>
-      <span id="release-total">01 RELEASE</span>
-    </div>
-    <div id="release-list" class="release-list" aria-live="polite">
-      <canvas class="glitch-screen" id="glitch-screen" aria-hidden="true"></canvas>
-    </div>
-    <section class="demo-section" id="demos" aria-labelledby="demo-title">
-      <div class="demo-top"><span>[ OPEN CALL ]</span><span>CYBERAVE LABEL</span></div>
-      <div class="demo-content"><div><p class="demo-kicker">TU SONIDO PUEDE SER EL SIGUIENTE</p><h2 id="demo-title">ENVÍA TU <em>DEMO.</em></h2><p>Buscamos sonidos que empujen la pista hacia adelante. Si tu música vive en el universo Cyberave, queremos escucharla.</p></div><a class="demo-cta" href="https://www.instagram.com/cyb_rv/" target="_blank" rel="noopener noreferrer">CONTÁCTANOS EN INSTAGRAM <span>↗</span></a></div>
-      <p class="demo-footnote">Próximamente habilitaremos el canal de envío directo.</p>
-    </section>
-  </main>
-
-  <footer><span>CYBERAVE ✳</span><span>EVENTO / DISQUERA / ARCHIVO</span><span>© <span id="year"></span></span></footer>
-  <script src="catalog.js"></script>
-  <script src="glitch.js"></script>
-</body>
-</html>
+<body id="releases">
+<header>
+<h1>CYBERAVE</h1>
+<nav><a href="#tracks">PISTAS</a><a href="https://www.instagram.com/cyb_rv/">INSTAGRAM ↗</a><a href="#demos">ENVÍA TU DEMO</a></nav>
+</header>
+<main>
+<section id="release-list" aria-label="Releases" aria-live="polite">
+<canvas id="glitch-screen" aria-hidden="true"></canvas>
+<nav class="controls" aria-label="Cambiar release">
+<button id="slide-prev" aria-label="Anterior">←</button>
+<span id="slide-position"></span>
+<div id="slide-dots"></div>
+<button id="slide-next" aria-label="Siguiente">→</button>
+</nav>
+</section>
+<section id="tracks"><h2>PISTAS</h2><div id="songs"></div><a href="#releases">↑ VOLVER AL RELEASE</a></section>
+<section id="demos"><h2>ENVÍA TU DEMO</h2><p>Compártenos un enlace privado a tu música por mensaje directo.</p><a href="https://www.instagram.com/cyb_rv/">ABRIR INSTAGRAM ↗</a></section>
+</main>
+<script src="catalog.js"></script>
+<script src="glitch.js"></script>
+</body></html>
