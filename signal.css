@@ -7,7 +7,9 @@ header,nav,.controls,#slide-dots,.track{display:flex;align-items:center}
 header{position:relative;flex-direction:column;gap:14px;background:var(--y);padding:22px 0 0;color:black}
 h1{font:1000 min(10vw,9svh,100px)/1 Michroma,Arial;letter-spacing:-.095em;transform:skew(-17deg) scaleX(1.12);padding-right:.1em;text-shadow:2px 2px #00ecff,-2px -1px #ff4080}
 header nav{background:black;color:white;clip-path:var(--cut)}
-header a{padding:12px clamp(12px,3vw,50px);font-size:clamp(10px,1vw,13px)}
+header a{padding:15px clamp(7px,2.5vw,50px);font-size:clamp(10px,1vw,13px);white-space:nowrap}
+#eventos{text-align:center;padding:60px 5%}
+#eventos a{color:var(--y);display:inline-block;padding:14px}
 header a:hover{color:var(--y)}
 #release-list{display:flex;flex-direction:column;--size:min(74vw,clamp(270px,43svh,540px));position:relative;isolation:isolate;background:var(--y);color:#070809;overflow:hidden;text-align:center;padding:26px 0}
 .release{display:none}
