@@ -99,3 +99,22 @@ small{display:block;color:#bcc0c9}
 .overdrive a:hover{color:#ffb9a9}
 .overdrive .copy a:hover,.overdrive #demos a:hover{color:black}
 @media(max-width:480px){.labels button{padding:10px 6px;font-size:10px}.overdrive .copy button,.overdrive .copy a{padding:14px 9px;font-size:10px}}
+.selecteur{--y:#e6c3ff;background:#100918}
+.selecteur header,.selecteur #release-list{background:#180e25;color:#f7eaff}
+.selecteur h1{font-weight:400;text-shadow:none;transform:none;letter-spacing:.03em;font-size:min(8vw,6svh)}
+.selecteur .labels [aria-pressed=true],.selecteur .copy a{background:#f2d6b5;color:#241532}
+.selecteur canvas{display:none}
+.selecteur .stage img{width:min(92vw,calc(var(--size)*1.78));height:auto;box-shadow:0 0 0 1px #ebcead,0 12px 65px #a755ea50}
+.selecteur .stage:before{filter:blur(12px);opacity:.55;clip-path:none}
+.selecteur .stage:after,.selecteur strong:before,.selecteur strong:after{display:none}
+.selecteur .signature{color:#efccae;letter-spacing:.22em}
+.selecteur strong{font:13px Arial;letter-spacing:.35em}
+.selecteur h2{font:normal min(10vw,7svh) Georgia,serif;letter-spacing:.09em;transform:none}
+.selecteur .genre{font:11px Arial;letter-spacing:.2em}
+.selecteur .fiction{font:14px Georgia;color:#d4bcd9;margin:12px auto 19px}
+.selecteur .copy button{background:#39234d;color:white}
+.selecteur #slide-dots button:before{background:#675375}
+.selecteur #slide-dots .is-active:before{background:#f2d6b5}
+.selecteur #demos{background:#38204f;color:white}
+.selecteur .story{margin-top:25px;font:20px/1.65 Georgia;color:#e9d9f8}
+@media(max-width:560px){.labels{font-size:9px;letter-spacing:0}.labels button{font-size:clamp(8px,2.35vw,11px);letter-spacing:.04em;padding:10px 4px}.selecteur .copy button,.selecteur .copy a{padding:14px 9px;font-size:10px}#slide-dots button{width:clamp(13px,4vw,20px)}}

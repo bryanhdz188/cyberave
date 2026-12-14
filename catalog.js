@@ -61,6 +61,15 @@ const releases = [
   }, {
     artist: 'CYBERAVE', title: 'OVERDRIVE', label: 'OVERDRIVE',
     cover: 'assets/overdrive.png', showcase: true
+  }, {
+    artist: 'LUNE VEYRA', title: 'ÉTAGE 99 EP', label: 'SÉLECTEUR',
+    cover: 'assets/selecteur.png', concept: true,
+    tracks: [
+      { title: 'Ascenseur Privé', duration: '4:38' },
+      { title: 'Velvet Frequency', duration: '6:12' },
+      { title: 'Étage 99', duration: '5:54' },
+      { title: 'Soleil de Verre', duration: '6:09' }
+    ]
   }
 ];
 
@@ -114,11 +123,21 @@ for (const release of releases) {
   const stage = node('div','stage');
   stage.style.setProperty('--art', 'url("' + release.cover + '")');
   stage.append(art);
+  if (release.concept) {
+    next.textContent = 'VOLVER A CYBERAVE →';
+    copy.append(node('p','signature','SÉLECTEUR · SUBSELLO DE CYBERAVE'),
+      node('strong','',release.artist),title,
+      node('p','genre','MELODIC HOUSE  /  HOUSE FUTURISTA'),
+      node('p','fiction','EP ficticio · Presentación del sello'),tracks,next);
+    card.append(stage,copy);
+    list.append(card);
+    continue;
+  }
   if (release.showcase) {
     art.alt = 'Piloto con audífonos rojos acelerando junto a una turbina incandescente';
     const submit = node('a','','ENVIAR DEMO ↓');
     submit.href = '#demos';
-    next.textContent = 'VOLVER A CYBERAVE →';
+    next.textContent = 'SÉLECTEUR →';
     copy.append(node('p','signature','SUBSELLO DE CYBERAVE'),title,
       node('strong','','HARD TECHNO / DUBSTEP'),submit,next);
     card.append(stage,copy);
@@ -151,6 +170,7 @@ function renderTracks(release) {
     ? '¿Produces hard techno o dubstep? Mándanos un enlace privado por Instagram y escribe OVERDRIVE en tu mensaje.'
     : 'Compártenos un enlace privado a tu música por mensaje directo.';
   if (release.showcase) return;
+  if (release.concept) document.querySelector('#demos p').textContent = 'Para SÉLECTEUR buscamos melodic house y house futurista. Envíanos un enlace privado con el nombre del sello por Instagram.';
   document.querySelector('#tracks h2').textContent = release.tracks.length ? 'PISTAS' : 'ED:EN';
   if (!release.tracks.length) {
     songs.replaceChildren(node('p','','MELODIC TECHNO  /  PROGRESSIVE HOUSE'),
@@ -158,6 +178,7 @@ function renderTracks(release) {
     return;
   }
   songs.replaceChildren(node('p','',release.artist + '  /  ' + release.title));
+  if (release.concept) songs.prepend(node('div','story','Tierra, 2189. El ascensor no tiene botón para el piso 99. Solo reconoce los implantes de platino de los socios. Arriba, entre terciopelo violeta y cristal, Lune Veyra abre la sesión de SÉLECTEUR. Cuando suena Soleil de Verre, los ventanales proyectan un amanecer que la ciudad de abajo lleva años sin ver.'));
   release.tracks.forEach((track,i) => {
     const row = node('div','track');
     const name = node('div','',track.title);
@@ -177,12 +198,15 @@ function showSlide(next) {
   document.body.classList.toggle('eden',eden);
   const over = releases[activeSlide].label === 'OVERDRIVE';
   document.body.classList.toggle('overdrive',over);
-  const hash = over ? '#overdrive' : eden ? '#eden' : '#releases';
-  if (over || eden || ['#eden','#overdrive'].includes(location.hash)) history.replaceState(null,'',hash);
+  const club = releases[activeSlide].label === 'SÉLECTEUR';
+  document.body.classList.toggle('selecteur',club);
+  document.querySelector('#selecteur-label').setAttribute('aria-pressed',String(club));
+  const hash = club ? '#selecteur' : over ? '#overdrive' : eden ? '#eden' : '#releases';
+  if (club || over || eden || ['#eden','#overdrive','#selecteur'].includes(location.hash)) history.replaceState(null,'',hash);
   document.querySelector('#overdrive-label').setAttribute('aria-pressed',String(over));
-  document.querySelector('#main-label').setAttribute('aria-pressed',String(!eden && !over));
+  document.querySelector('#main-label').setAttribute('aria-pressed',String(!eden && !over && !club));
   document.querySelector('#eden-label').setAttribute('aria-pressed',String(eden));
-  document.querySelector('meta[name="theme-color"]').content = over ? '#ff392a' : eden ? '#99f6dc' : '#fff824';
+  document.querySelector('meta[name="theme-color"]').content = club ? '#180e25' : over ? '#ff392a' : eden ? '#99f6dc' : '#fff824';
   cards.forEach((card, index) => {
     const selected = index === activeSlide;
     card.classList.toggle('is-active', selected);
@@ -216,8 +240,11 @@ if (cards.length) {
   document.querySelector('header [href="#tracks"]').addEventListener('click', () => {
     if (activeSlide === overIndex) showSlide(0);
   });
-  showSlide(location.hash === '#overdrive' ? overIndex : location.hash === '#eden' ? edenIndex : 0);
+  const clubIndex = releases.findIndex(item => item.label === 'SÉLECTEUR');
+  document.querySelector('#selecteur-label').onclick = () => showSlide(clubIndex);
+  showSlide(location.hash === '#selecteur' ? clubIndex : location.hash === '#overdrive' ? overIndex : location.hash === '#eden' ? edenIndex : 0);
   window.addEventListener('hashchange', () => {
+    if (location.hash === '#selecteur') showSlide(clubIndex);
     if (location.hash === '#eden') showSlide(edenIndex);
     if (location.hash === '#overdrive') showSlide(overIndex);
   });
