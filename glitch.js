@@ -96,7 +96,8 @@
     else draw();
   }
 
-  window.addEventListener('resize', resize, { passive: true });
+  if ('ResizeObserver' in window) new ResizeObserver(resize).observe(canvas);
+  else window.addEventListener('resize', resize, { passive: true });
   document.addEventListener('visibilitychange', syncMotion);
   reduceMotion.addEventListener('change', syncMotion);
   if ('IntersectionObserver' in window) {

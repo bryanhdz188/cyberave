@@ -99,7 +99,8 @@ small{display:block;color:#bcc0c9}
 .selecteur{--y:#e6c3ff;background:#100918}
 .selecteur header,.selecteur #release-list{background:#180e25;color:#f7eaff}
 .selecteur .labels [aria-pressed=true],.selecteur .copy a{background:#f2d6b5;color:#241532}
-.selecteur canvas{display:none}
+.selecteur #release-list{background:radial-gradient(ellipse 80% 48% at 50% 28%,#592582,#30144d 60%,#180e25)}
+.selecteur canvas{clip-path:none;filter:grayscale(1) sepia(1) saturate(5) hue-rotate(219deg);opacity:.65;mask-image:linear-gradient(transparent,#000 13% 87%,transparent)}
 .selecteur .stage img{width:var(--size);height:var(--size);box-shadow:0 0 0 1px #ebcead,0 12px 65px #a755ea50}
 .selecteur .stage:before{filter:blur(12px);opacity:.55;clip-path:none}
 .selecteur .stage:after,.selecteur strong:before,.selecteur strong:after{display:none}
