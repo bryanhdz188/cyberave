@@ -58,6 +58,9 @@ const releases = [
   {
     artist: 'AIONOS', title: 'SEED OF LIFE EP', label: 'ED:EN',
     cover: 'assets/seed.png', platforms: {}, tracks: []
+  }, {
+    artist: 'CYBERAVE', title: 'OVERDRIVE', label: 'OVERDRIVE',
+    cover: 'assets/overdrive.png', showcase: true
   }
 ];
 
@@ -111,6 +114,17 @@ for (const release of releases) {
   const stage = node('div','stage');
   stage.style.setProperty('--art', 'url("' + release.cover + '")');
   stage.append(art);
+  if (release.showcase) {
+    art.alt = 'Piloto con audífonos rojos acelerando junto a una turbina incandescente';
+    const submit = node('a','','ENVIAR DEMO ↓');
+    submit.href = '#demos';
+    next.textContent = 'VOLVER A CYBERAVE →';
+    copy.append(node('p','signature','SUBSELLO DE CYBERAVE'),title,
+      node('strong','','HARD TECHNO / DUBSTEP'),submit,next);
+    card.append(stage,copy);
+    list.append(card);
+    continue;
+  }
   if (release.label) {
     copy.append(node('p','signature','ED:EN  /  SUBSELLO DE CYBERAVE'));
     tracks.textContent = 'DESCUBRE ED:EN ↓';
@@ -132,6 +146,11 @@ for (const release of releases) {
 
 function renderTracks(release) {
   const songs = document.querySelector('#songs');
+  document.querySelector('#tracks').hidden = !!release.showcase;
+  document.querySelector('#demos p').textContent = release.showcase
+    ? '¿Produces hard techno o dubstep? Mándanos un enlace privado por Instagram y escribe OVERDRIVE en tu mensaje.'
+    : 'Compártenos un enlace privado a tu música por mensaje directo.';
+  if (release.showcase) return;
   document.querySelector('#tracks h2').textContent = release.tracks.length ? 'PISTAS' : 'ED:EN';
   if (!release.tracks.length) {
     songs.replaceChildren(node('p','','MELODIC TECHNO  /  PROGRESSIVE HOUSE'),
@@ -156,11 +175,14 @@ function showSlide(next) {
   activeSlide = (next + cards.length) % cards.length;
   const eden = releases[activeSlide].label === 'ED:EN';
   document.body.classList.toggle('eden',eden);
-  if (location.hash === '#eden' && !eden) history.replaceState(null,'','#releases');
-  if (eden && location.hash !== '#eden') history.replaceState(null,'','#eden');
-  document.querySelector('#main-label').setAttribute('aria-pressed',String(!eden));
+  const over = releases[activeSlide].label === 'OVERDRIVE';
+  document.body.classList.toggle('overdrive',over);
+  const hash = over ? '#overdrive' : eden ? '#eden' : '#releases';
+  if (over || eden || ['#eden','#overdrive'].includes(location.hash)) history.replaceState(null,'',hash);
+  document.querySelector('#overdrive-label').setAttribute('aria-pressed',String(over));
+  document.querySelector('#main-label').setAttribute('aria-pressed',String(!eden && !over));
   document.querySelector('#eden-label').setAttribute('aria-pressed',String(eden));
-  document.querySelector('meta[name="theme-color"]').content = eden ? '#99f6dc' : '#fff824';
+  document.querySelector('meta[name="theme-color"]').content = over ? '#ff392a' : eden ? '#99f6dc' : '#fff824';
   cards.forEach((card, index) => {
     const selected = index === activeSlide;
     card.classList.toggle('is-active', selected);
@@ -189,9 +211,15 @@ if (cards.length) {
   const edenIndex = releases.findIndex(item => item.label === 'ED:EN');
   document.querySelector('#main-label').onclick = () => showSlide(0);
   document.querySelector('#eden-label').onclick = () => showSlide(edenIndex);
-  showSlide(location.hash === '#eden' ? edenIndex : 0);
+  const overIndex = releases.findIndex(item => item.label === 'OVERDRIVE');
+  document.querySelector('#overdrive-label').onclick = () => showSlide(overIndex);
+  document.querySelector('header [href="#tracks"]').addEventListener('click', () => {
+    if (activeSlide === overIndex) showSlide(0);
+  });
+  showSlide(location.hash === '#overdrive' ? overIndex : location.hash === '#eden' ? edenIndex : 0);
   window.addEventListener('hashchange', () => {
     if (location.hash === '#eden') showSlide(edenIndex);
+    if (location.hash === '#overdrive') showSlide(overIndex);
   });
 
   let startX = 0;
